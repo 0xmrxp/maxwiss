@@ -1,92 +1,127 @@
 # MAXWISS
 
-A minimalist interactive landing page template built around Swiss typography, a strict grid, black type on white, responsive layout, and restrained motion.
+A minimalist interactive landing page template built around Swiss typography, a strict grid, black type on white, responsive layout, accessible interaction, and restrained motion.
 
-MAXWISS is designed for studios, independent professionals, product teams, and portfolio sites that need clarity before decoration. The interface is led by typography, structure, whitespace, and precise interaction. Every section is planned as part of one visual system rather than a collection of unrelated blocks.
+![MAXWISS typographic preview](public/og-image.svg)
 
-## Status
+MAXWISS is complete and ready to customize. It is designed for studios, independent professionals, product teams, and portfolio sites that need clarity before decoration. Typography, structure, whitespace, and precise interaction carry the complete interface.
 
-This repository currently contains the design foundation and development plan for MAXWISS. Implementation will be added in controlled stages after the design system, content structure, interaction model, and code standards are locked.
+## Highlights
 
-This README describes the development version. It will be rewritten to document the completed implementation when the full product is finished.
+1. Swiss editorial layout with white background and black typography.
+2. Responsive grid with 4 columns on phones, 8 columns on tablets, and 12 columns on desktop screens.
+3. Config driven content for brand, navigation, hero, index, services, process, pricing, testimonials, questions, and contact details.
+4. Interactive editorial index with typographic preview compositions.
+5. Grid overlay toggle in the header and through the G keyboard shortcut.
+6. Services and FAQ accordions with accessible expanded states.
+7. Pricing toggle with animated values.
+8. Direction aware testimonial controls.
+9. Contact form with optional HTTP endpoint and email fallback.
+10. Live Jakarta clock in the footer.
+11. Reduced motion support across CSS and Motion components.
+12. Playwright viewport matrix from 320 to 2560 pixels.
+13. GitHub Actions workflows for continuous integration and GitHub Pages deployment.
+14. English code comments and English commit messages as project standards.
 
-## Design direction
+## Technology
 
-MAXWISS follows the principles of Swiss typography and the International Typographic Style.
+1. React 19 for component structure.
+2. TypeScript for type safety and template configuration.
+3. Vite 8 for development and static production builds.
+4. Tailwind CSS 4 for design tokens, grid utilities, and layout.
+5. Motion for state based component animation.
+6. Lucide for functional icons.
+7. Inter Tight Variable for display typography.
+8. Inter Variable for body text and interface copy.
+9. Playwright for responsive and interaction tests.
+10. Oxlint for fast static checks.
+
+## Quick start
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+## Customization
+
+Start with `src/config/site.ts`. That file controls:
+
+1. Brand name, descriptor, location, email, and year.
+2. Primary navigation.
+3. Hero metadata, headline, introduction, actions, and facts.
+4. Editorial index items and preview composition types.
+5. Services and deliverables.
+6. Process steps and outputs.
+7. Pricing plans and billing values.
+8. Testimonials.
+9. Frequently asked questions.
+
+Design tokens live in `src/styles/index.css`. Update color, font family, page margin, grid gap, and header height there before changing component classes.
+
+## Contact form
+
+The contact form works without a backend. When no endpoint is configured, it prepares a structured email in the visitor mail client.
+
+To receive submissions through an HTTP service, copy `.env.example` to `.env.local` and set the endpoint:
+
+```bash
+VITE_CONTACT_ENDPOINT=https://example.com/contact
+```
+
+The form sends JSON with `name`, `email`, `projectType`, `budget`, and `message` fields.
+
+## Design system
+
+MAXWISS follows Swiss typography and the International Typographic Style.
 
 1. White is the primary background.
 2. Black is the primary text color.
 3. Gray is reserved for supporting text and hairline rules.
-4. Typography creates hierarchy through scale, weight, position, and space.
-5. Layout follows a clear column grid.
-6. Text is aligned left with a natural right edge.
-7. Composition may be asymmetrical when the grid supports it.
-8. Whitespace is treated as an active design element.
-9. Rules and spacing replace decorative cards and shadows.
-10. Motion supports reading order and state changes.
-
-The design intentionally avoids gradients, glass effects, glow, particles, floating cards, decorative shadows, pill buttons, and generic promotional decoration.
-
-## Planned experience
-
-The template is planned around editorial structure and useful interaction.
-
-1. A plain white header with a text wordmark, compact navigation, and a rectangular primary action.
-2. A typography led hero with metadata, a large headline, a short introduction, and clear actions.
-3. An editorial index for work or services with numbered rows and precise hover states.
-4. A services section built from rows and accordions instead of cards.
-5. A process section using numbers, rules, and measured reveal motion.
-6. A pricing section presented as an editorial table.
-7. A testimonial section led by a large quotation.
-8. An accessible FAQ with clear expanded and collapsed states.
-9. A strong footer with a large wordmark and structured contact information.
+4. Text is aligned left with a natural right edge.
+5. Hierarchy comes from scale, weight, position, and space.
+6. Rules and spacing replace decorative cards and shadows.
+7. Corners stay sharp and actions stay rectangular.
+8. Motion follows reading order and state changes.
+9. Gradients, glass effects, glow, particles, floating cards, and pill buttons are intentionally absent.
 
 ## Interaction model
 
-Motion in MAXWISS must feel deliberate and architectural.
+Motion is measured and architectural.
 
-Planned interactions include:
+1. Headline lines reveal through vertical masks.
+2. Section rules grow from left to right.
+3. Index rows shift slightly on hover and focus.
+4. Preview compositions change with calm vertical movement.
+5. Accordions animate height and opacity.
+6. The pricing toggle background moves between billing modes.
+7. Prices count between project and monthly values.
+8. Testimonials move in the selected direction.
+9. The header progress rule follows document scroll.
+10. The grid overlay reveals the active column system.
 
-1. Headline lines revealed through vertical masks.
-2. Hairline rules that grow from left to right.
-3. Index rows that shift slightly on hover.
-4. Images revealed through grid aligned wipes.
-5. Accordions with calm height and opacity transitions.
-6. Tabs marked by a moving underline.
-7. A thin scroll progress rule.
-8. Clear focus states for keyboard users.
-9. A complete reduced motion path.
+## Responsive behavior
 
-The template will not use magnetic buttons, three dimensional tilt, cursor glow, particle fields, bouncing easing, decorative marquees, or forced smooth scrolling.
-
-## Technology
-
-The planned stack is intentionally focused.
-
-1. React for component structure.
-2. TypeScript for type safety and template configuration.
-3. Vite for development and static production builds.
-4. Tailwind CSS for design tokens, grid utilities, and layout.
-5. CSS for hover, focus, rules, and simple transitions.
-6. Motion for state based component animation.
-7. Lucide only for functional icons where an icon improves clarity.
-
-GSAP will only be added if a specific scroll sequence needs timeline control that CSS and Motion cannot provide cleanly. Lenis is not part of the default direction because native scrolling is more predictable for this design.
-
-## Typography
-
-The planned type system uses two related families.
-
-1. Inter Tight for large headlines.
-2. Inter for body text, navigation, labels, tables, and interface copy.
-
-Only three weights are planned: regular, medium, and semibold. Hierarchy comes from scale and position rather than excessive weight changes.
-
-Fonts will be hosted locally with only the required subsets and weights. This keeps rendering consistent and avoids unnecessary third party requests.
-
-## Responsive system
-
-MAXWISS is planned for continuous screen sizes rather than a small set of fixed devices.
+The layout is designed for continuous screen sizes.
 
 1. Four columns on phones.
 2. Eight columns on tablets.
@@ -95,11 +130,10 @@ MAXWISS is planned for continuous screen sizes rather than a small set of fixed 
 5. Fluid margins and gutters through design tokens.
 6. A maximum content width for ultrawide screens.
 7. Touch targets of at least 44 pixels.
-8. Safe area support for modern phones.
-9. Responsive images with AVIF or WebP, srcset, sizes, width, and height.
-10. Vector icons and rules for sharp rendering on high density displays.
+8. Safe area aware page margins through fluid spacing.
+9. Vector icons and rules for sharp rendering on high density displays.
 
-Planned viewport checks cover 320, 390, 768, 1024, 1440, 1920, and 2560 pixels.
+Verified viewport widths include 320, 390, 768, 1024, 1440, 1920, and 2560 pixels.
 
 ## Accessibility
 
@@ -107,14 +141,38 @@ Accessibility is part of the design system.
 
 1. Black text on white provides strong contrast.
 2. Focus states remain visible and precise.
-3. Interactive elements work with a keyboard.
-4. Accordions expose correct expanded states.
-5. Tabs follow standard keyboard behavior.
-6. Motion respects reduced motion preferences.
-7. Information is never available through hover alone.
-8. Heading order follows document structure.
-9. Links and buttons use clear accessible names.
-10. Small text avoids low contrast gray.
+3. A skip link bypasses repeated navigation.
+4. Interactive elements work with a keyboard.
+5. The mobile menu closes with Escape.
+6. Accordions expose correct expanded states.
+7. Index rows respond to hover, focus, click, and touch.
+8. Motion respects reduced motion preferences.
+9. Information is never available through hover alone.
+10. Heading order follows document structure.
+11. Links and buttons use clear accessible names.
+
+## Project structure
+
+```text
+maxwiss
+  public
+    favicon.svg
+    og-image.svg
+    site.webmanifest
+  src
+    components
+    config
+    hooks
+    lib
+    sections
+    styles
+    App.tsx
+    main.tsx
+  tests
+  .env.example
+  LICENSE
+  README.md
+```
 
 ## Code standards
 
@@ -139,58 +197,51 @@ Code comments and commit messages must be written in English.
 
 Visible copy must remain direct and professional. Long decorative separators are not used in interface text.
 
-## Planned project structure
+## Testing
 
-```text
-maxwiss
-  public
-  src
-    components
-    config
-    hooks
-    sections
-    styles
-  tests
-  LICENSE
-  README.md
+Run lint checks:
+
+```bash
+npm run lint
 ```
 
-The configuration layer will hold brand content, navigation, hero copy, services, pricing, testimonials, questions, and footer information. A new project should be able to rebrand MAXWISS by changing configuration and design tokens before touching section components.
+Run type checks:
 
-## Customization goals
+```bash
+npm run typecheck
+```
 
-The finished template should make these changes simple:
+Install the Playwright Chromium browser:
 
-1. Replace the wordmark and brand name.
-2. Change navigation labels and destinations.
-3. Edit hero copy and actions.
-4. Add or remove index rows.
-5. Edit services and process steps.
-6. Change pricing content.
-7. Replace testimonials and questions.
-8. Adjust grid margins and gutters.
-9. Adjust type scale and font family.
-10. Disable nonessential motion.
-11. Replace images without breaking layout.
-12. Deploy as a static site.
+```bash
+npx playwright install chromium
+```
 
-## Deployment goals
+Run the complete browser test suite:
 
-MAXWISS will be built as a static site. Planned deployment targets include GitHub Pages, Vercel, Netlify, and Cloudflare Pages.
+```bash
+npm run test:e2e
+```
 
-Deployment instructions will be added when the implementation and build configuration are present in the repository.
+Generate or refresh visual baselines:
 
-## Roadmap
+```bash
+npm run test:e2e:update
+```
 
-1. Finalize design tokens.
-2. Build the grid and typography foundation.
-3. Build header and hero.
-4. Build editorial index interactions.
-5. Build services, process, pricing, testimonials, FAQ, and footer.
-6. Add responsive and accessibility tests.
-7. Add screenshots and customization documentation.
-8. Publish a live demo.
-9. Prepare the first tagged release.
+## Deployment
+
+MAXWISS builds to static files in `dist`.
+
+For GitHub Pages, enable Pages with GitHub Actions as the source. The included deployment workflow builds with the repository name as the base path and publishes the production output.
+
+For Vercel, Netlify, Cloudflare Pages, or another static host, use these settings:
+
+1. Build command: `npm run build`
+2. Output directory: `dist`
+3. Node version: 22 or newer
+
+For subpath hosting outside GitHub Pages, set `VITE_BASE_PATH` to the public base path before building.
 
 ## License
 

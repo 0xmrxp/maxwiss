@@ -1,0 +1,7 @@
+<!-- MAXWISS favicon. The mark uses one black square and one white vertical cut. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MAXWISS">
+  <!-- The black field keeps the icon legible at browser tab size. -->
+  <rect width="64" height="64" fill="#111111" />
+  <!-- The white bar creates a simple architectural counterform. -->
+  <rect x="27" y="10" width="10" height="44" fill="#ffffff" />
+</svg>

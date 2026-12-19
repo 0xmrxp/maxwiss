@@ -1,0 +1,264 @@
+/**
+ * MAXWISS design system.
+ *
+ * The stylesheet defines the visual rules before component styling begins.
+ * White, black, gray, grid columns, type scale, and hairline rules carry the
+ * complete interface. Decorative effects are intentionally absent.
+ */
+
+/* Tailwind CSS provides utilities while this file owns the design tokens. */
+@import "tailwindcss";
+
+/* Local variable fonts keep rendering consistent without third party requests. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/inter-tight";
+
+/* Theme tokens expose the Swiss palette and type families to Tailwind. */
+@theme {
+  --color-paper: #ffffff;
+  --color-ink: #111111;
+  --color-graphite: #555555;
+  --color-line: #dedede;
+  --color-soft: #f4f4f4;
+  --font-body: "Inter Variable", Inter, Arial, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Tight", Arial, sans-serif;
+}
+
+/* Base rules live in the Tailwind base layer so utilities can override them. */
+@layer base {
+/* Root variables define fluid page margins and the maximum content width. */
+:root {
+  --page-margin: clamp(1.25rem, 4vw, 4rem);
+  --page-max: 90rem;
+  --grid-gap: clamp(1rem, 2vw, 2rem);
+  --header-height: 4.5rem;
+}
+
+/* Border box sizing keeps grid calculations predictable. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Smooth anchor movement is enabled only when motion is acceptable. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+/* The body establishes the monochrome base and readable default text. */
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Form controls inherit the interface typeface instead of browser defaults. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Buttons use a pointer only when they are enabled. */
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Links inherit color so hierarchy comes from position and underline rules. */
+a {
+  color: inherit;
+}
+
+/* Focus outlines remain visible and architectural for keyboard navigation. */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+/* Selection uses the same black and white system as the interface. */
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+}
+
+/* Component classes live below utilities so local overrides remain predictable. */
+@layer components {
+/* The shell centers content while preserving fluid page margins. */
+.shell {
+  width: min(100%, calc(var(--page-max) + (var(--page-margin) * 2)));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+/* The page grid starts with four columns for phones. */
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+}
+
+/* Tablet layouts expand the same logic to eight columns. */
+@media (min-width: 48rem) {
+  .page-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+/* Desktop layouts use the complete twelve column Swiss grid. */
+@media (min-width: 64rem) {
+  .page-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* Display type uses tight leading and tracking for poster scale headlines. */
+.display-type {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+/* Section titles keep strong contrast with body text without excess weight. */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+}
+
+/* Eyebrow labels identify sections through size, spacing, and position. */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Lead text introduces sections at a calm editorial scale. */
+.lead {
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.55;
+}
+
+/* Hairline rules separate information without boxes or shadows. */
+.hairline {
+  border-color: var(--color-line);
+}
+
+/* The thick section rule marks the start of a major content group. */
+.section-rule {
+  height: 0.1875rem;
+  background: var(--color-ink);
+  transform-origin: left center;
+}
+
+/* Underline links reveal their rule from left to right on hover and focus. */
+.underline-link {
+  position: relative;
+  text-decoration: none;
+}
+
+/* The underline is drawn as a separate layer for controlled animation. */
+.underline-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.25rem;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms ease;
+}
+
+/* Hover and keyboard focus share the same underline behavior. */
+.underline-link:hover::after,
+.underline-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Index rows shift only slightly so the grid remains visually stable. */
+.index-row {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+/* The row title movement is small and follows the reading direction. */
+.index-row-title {
+  transition: transform 220ms ease;
+}
+
+/* Fine pointer devices receive the editorial row shift. */
+@media (hover: hover) and (pointer: fine) {
+  .index-row:hover .index-row-title,
+  .index-row:focus-visible .index-row-title {
+    transform: translateX(0.5rem);
+  }
+}
+
+/* Form fields use rules instead of boxed inputs to match the page system. */
+.field {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--color-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  padding: 0.875rem 0;
+}
+
+/* Placeholder text remains readable without competing with entered values. */
+.field::placeholder {
+  color: #777777;
+}
+
+/* Field focus strengthens the rule while the global outline stays available. */
+.field:focus {
+  border-bottom-width: 2px;
+  outline: none;
+}
+
+/* The grid overlay is a development aid and never receives pointer events. */
+.grid-overlay {
+  pointer-events: none;
+}
+
+/* Overlay columns use translucent black so content remains readable. */
+.grid-overlay-column {
+  background: rgb(17 17 17 / 0.045);
+  border-inline: 1px solid rgb(17 17 17 / 0.08);
+}
+
+}
+
+/* Reduced motion removes smooth scrolling and nonessential transitions. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

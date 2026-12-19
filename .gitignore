@@ -22,3 +22,12 @@ test*results
 
 # Log files are runtime output and do not belong in source control.
 *.log
+
+# Local review screenshots are generated artifacts and are not source files.
+docs/screenshots
+
+# Visual baselines are generated for the local browser environment.
+tests/*.spec.ts-snapshots
+
+# TypeScript incremental build metadata is generated locally.
+*.tsbuildinfo

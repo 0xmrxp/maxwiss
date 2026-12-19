@@ -1,0 +1,18 @@
+{
+  // Node configuration covers Vite and Playwright configuration files.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  // Only build tool configuration belongs to the Node project.
+  "include": ["vite.config.ts", "playwright.config.ts"]
+}

@@ -1,0 +1,8 @@
+{
+  // The root TypeScript configuration only coordinates project references.
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

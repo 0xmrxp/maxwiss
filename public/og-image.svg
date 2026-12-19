@@ -1,0 +1,14 @@
+<!-- MAXWISS social preview. Typography and rules carry the complete composition. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="MAXWISS">
+  <!-- The white field matches the product interface. -->
+  <rect width="1200" height="630" fill="#ffffff" />
+  <!-- The top rule establishes the editorial grid. -->
+  <rect x="64" y="64" width="1072" height="4" fill="#111111" />
+  <!-- The wordmark is the primary social preview signal. -->
+  <text x="64" y="300" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="600" letter-spacing="-8" fill="#111111">MAXWISS</text>
+  <!-- The supporting line explains the template without decoration. -->
+  <text x="68" y="392" font-family="Arial, Helvetica, sans-serif" font-size="42" fill="#111111">Swiss typography. Strict grid. Restrained motion.</text>
+  <!-- The bottom metadata row mirrors the landing page hero. -->
+  <text x="68" y="548" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="4" fill="#555555">INTERACTIVE LANDING TEMPLATE</text>
+  <text x="960" y="548" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="4" fill="#555555">2026</text>
+</svg>
