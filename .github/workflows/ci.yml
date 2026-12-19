@@ -1,0 +1,56 @@
+# Continuous integration for MAXWISS.
+# The workflow verifies lint, types, production build, and browser behavior.
+
+name: CI
+
+# Run checks for pushes to main and for every pull request.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+# The workflow only needs read access to repository contents.
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    # Ubuntu provides the browser dependencies required by Playwright.
+    runs-on: ubuntu-latest
+
+    steps:
+      # Check out the exact commit that triggered the workflow.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Node 22 satisfies the Vite and TypeScript toolchain requirements.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Install exact dependency versions from the lockfile.
+      - name: Install dependencies
+        run: npm ci
+
+      # Lint source, tests, and configuration files.
+      - name: Lint
+        run: npm run lint
+
+      # Typecheck application and build configuration projects.
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Build the production bundle before browser verification.
+      - name: Build
+        run: npm run build
+
+      # Install only Chromium and its operating system dependencies.
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Run behavior tests across the complete viewport matrix.
+      - name: Run browser tests
+        run: npx playwright test tests/landing.spec.ts

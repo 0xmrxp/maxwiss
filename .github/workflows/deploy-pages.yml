@@ -1,0 +1,71 @@
+# GitHub Pages deployment for MAXWISS.
+# The workflow builds the static site with the repository subpath.
+
+name: Deploy GitHub Pages
+
+# Deploy after pushes to main and allow manual runs from the Actions tab.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Pages deployment requires content read, Pages write, and identity token access.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one Pages deployment should run at a time.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Ubuntu provides the Node.js build environment.
+    runs-on: ubuntu-latest
+
+    steps:
+      # Check out the commit selected for deployment.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Node 22 satisfies the Vite and TypeScript toolchain requirements.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Install exact dependency versions from the lockfile.
+      - name: Install dependencies
+        run: npm ci
+
+      # Build with the repository name as the public base path.
+      - name: Build static site
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+        run: npm run build
+
+      # Upload the production output as a Pages artifact.
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    # Deployment waits for a successful build artifact.
+    needs: build
+    runs-on: ubuntu-latest
+
+    # The github-pages environment exposes the deployed URL.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # Publish the uploaded artifact to GitHub Pages.
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
