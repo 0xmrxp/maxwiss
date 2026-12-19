@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/0xmrxp/maxwiss/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/0xmrxp/maxwiss/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/0xmrxp/maxwiss/actions/workflows/deploy-pages.yml/badge.svg?branch=main)](https://github.com/0xmrxp/maxwiss/actions/workflows/deploy-pages.yml)
-[![Release](https://img.shields.io/github/v/release/0xmrxp/maxwiss?display_name=tag&sort=semver)](https://github.com/0xmrxp/maxwiss/releases)
+[![Release](https://img.shields.io/github/v/release/0xmrxp/maxwiss?display_name=tag&sort=semver&cacheSeconds=300)](https://github.com/0xmrxp/maxwiss/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Live demo](https://img.shields.io/badge/Live%20demo-GitHub%20Pages-black.svg)](https://0xmrxp.github.io/maxwiss/)
 [![React](https://img.shields.io/badge/React-19-black.svg?logo=react&logoColor=white)](https://react.dev/)
