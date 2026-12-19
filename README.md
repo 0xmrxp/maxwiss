@@ -6,6 +6,8 @@ A minimalist interactive landing page template built around Swiss typography, a 
 
 MAXWISS is complete and ready to customize. It is designed for studios, independent professionals, product teams, and portfolio sites that need clarity before decoration. Typography, structure, whitespace, and precise interaction carry the complete interface.
 
+**Live demo:** https://0xmrxp.github.io/maxwiss/
+
 ## Highlights
 
 1. Swiss editorial layout with white background and black typography.
