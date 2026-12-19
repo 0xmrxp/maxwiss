@@ -182,6 +182,7 @@ maxwiss
     main.tsx
   tests
   .env.example
+  CONTRIBUTING.md
   LICENSE
   README.md
 ```
@@ -254,6 +255,12 @@ For Vercel, Netlify, Cloudflare Pages, or another static host, use these setting
 3. Node version: 22 or newer
 
 For subpath hosting outside GitHub Pages, set `VITE_BASE_PATH` to the public base path before building.
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for design
+principles, accessibility requirements, code standards, testing commands,
+commit message rules, and pull request expectations.
 
 ## License
 

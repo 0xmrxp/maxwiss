@@ -1,0 +1,10 @@
+# Issue template configuration for MAXWISS.
+# Blank issues stay disabled so reports include the context needed for review.
+blank_issues_enabled: false
+contact_links:
+  - name: Live demo
+    url: https://0xmrxp.github.io/maxwiss/
+    about: Check the current MAXWISS demo before reporting a visual issue.
+  - name: Contributing guide
+    url: https://github.com/0xmrxp/maxwiss/blob/main/CONTRIBUTING.md
+    about: Read the contribution, design, accessibility, and testing standards.
