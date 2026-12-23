@@ -18,6 +18,8 @@ MAXWISS is complete and ready to customize. It is designed for studios, independ
 
 **Live demo:** https://0xmrxp.github.io/maxwiss/
 
+**Documentation:** [docs/GUIDE.md](docs/GUIDE.md) covers setup, content configuration, styling, the contact form, metadata, testing, deployment, and troubleshooting.
+
 ## Screenshots
 
 Desktop at 1440 pixels:
@@ -103,6 +105,8 @@ Start with `src/config/site.ts`. That file controls:
 13. Footer labels and tagline.
 
 Design tokens live in `src/styles/index.css`. Update color, font family, page margin, grid gap, and header height there before changing component classes.
+
+The [content configuration reference](docs/GUIDE.md#content-configuration) lists every key in `src/config/site.ts`.
 
 ### Replace fonts
 
@@ -227,6 +231,9 @@ Accessibility is part of the design system.
 
 ```text
 maxwiss
+  docs
+    GUIDE.md
+    screenshots
   public
     favicon.svg
     og-image.png
@@ -235,7 +242,6 @@ maxwiss
   src
     components
     config
-    hooks
     lib
     sections
     styles
@@ -311,6 +317,8 @@ Visual baselines are local review artifacts and are not committed. On a fresh cl
 npm run test:visual:update
 ```
 
+See [Testing and quality checks](docs/GUIDE.md#testing-and-quality-checks) for the viewport matrix and Playwright environment variables.
+
 ## Build and performance notes
 
 These figures were measured from the production build of this version with `npm run build`. They describe file sizes only. No Lighthouse score or runtime metric is claimed.
@@ -337,6 +345,8 @@ For Vercel, Netlify, Cloudflare Pages, or another static host, use these setting
 For subpath hosting outside GitHub Pages, set `VITE_BASE_PATH` to the public base path before building.
 
 Social previews use absolute URLs. When you deploy the template, update `og:url`, `og:image`, and `twitter:image` in `index.html` to your own public URL. Replace `public/og-image.png` with your own 1200 by 630 pixel image if the preview should show different artwork. The SVG file `public/og-image.svg` is the source used to render that PNG.
+
+See [Deployment](docs/GUIDE.md#deployment) for base path values per host and custom domain notes.
 
 ## Contributing
 
