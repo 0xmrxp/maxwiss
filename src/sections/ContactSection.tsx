@@ -38,8 +38,9 @@ type SubmissionStatus = 'idle' | 'submitting' | 'success' | 'error'
 const initialFormState: ContactFormState = {
   name: '',
   email: '',
-  projectType: 'Landing page',
-  budget: '1800',
+  // The first configured project type is the default selection.
+  projectType: siteConfig.contact.projectTypes[0] ?? '',
+  budget: siteConfig.contact.defaultBudget,
   message: '',
 }
 
@@ -114,7 +115,7 @@ export function ContactSection() {
     }
 
     // Email mode builds a readable subject and body from form values.
-    const subject = encodeURIComponent(`MAXWISS project inquiry from ${formState.name}`)
+    const subject = encodeURIComponent(`${siteConfig.brand.name} ${siteConfig.contact.inquirySubject} ${formState.name}`)
     const body = encodeURIComponent(
       [
         `Name: ${formState.name}`,
@@ -138,27 +139,22 @@ export function ContactSection() {
     <section id="contact" className="scroll-mt-20 py-20 sm:py-24 lg:py-32">
       <div className="shell">
         {/* The heading makes the final action direct and calm. */}
-        <SectionHeading
-          index="07"
-          label="Contact"
-          title="Build with structure."
-          introduction="Share the project goal, current constraints, and the action the page must support."
-        />
+        <SectionHeading {...siteConfig.sections.contact} />
 
         {/* Contact details and the form share the page grid. */}
         <div className="page-grid mt-14 lg:mt-20">
           {/* Direct contact details remain available without the form. */}
           <Reveal className="col-span-4 md:col-span-3 lg:col-span-4">
             <div className="border-t border-ink pt-6">
-              <p className="eyebrow">Direct email</p>
+              <p className="eyebrow">{siteConfig.contact.emailLabel}</p>
               <a
                 href={`mailto:${siteConfig.brand.email}`}
-                className="mt-4 block font-display text-3xl font-semibold tracking-tight underline decoration-1 underline-offset-8"
+                className="mt-4 inline-flex min-h-11 items-center break-all font-display text-3xl font-semibold tracking-tight underline decoration-1 underline-offset-8"
               >
                 {siteConfig.brand.email}
               </a>
               <p className="mt-8 max-w-sm text-graphite">
-                Typical response time is two working days. Project inquiries with a clear goal receive the fastest reply.
+                {siteConfig.contact.responseNote}
               </p>
             </div>
           </Reveal>
@@ -170,7 +166,7 @@ export function ContactSection() {
               <div className="grid gap-8 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-name" className="eyebrow">
-                    Name
+                    {siteConfig.contact.fields.name.label}
                   </label>
                   <input
                     id="contact-name"
@@ -180,14 +176,14 @@ export function ContactSection() {
                     required
                     value={formState.name}
                     onChange={(event) => updateField('name', event.target.value)}
-                    placeholder="Your name"
+                    placeholder={siteConfig.contact.fields.name.placeholder}
                     className="field mt-2"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="contact-email" className="eyebrow">
-                    Email
+                    {siteConfig.contact.fields.email.label}
                   </label>
                   <input
                     id="contact-email"
@@ -197,7 +193,7 @@ export function ContactSection() {
                     required
                     value={formState.email}
                     onChange={(event) => updateField('email', event.target.value)}
-                    placeholder="you@company.com"
+                    placeholder={siteConfig.contact.fields.email.placeholder}
                     className="field mt-2"
                   />
                 </div>
@@ -207,7 +203,7 @@ export function ContactSection() {
               <div className="mt-8 grid gap-8 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-project-type" className="eyebrow">
-                    Project type
+                    {siteConfig.contact.fields.projectType.label}
                   </label>
                   <select
                     id="contact-project-type"
@@ -216,16 +212,18 @@ export function ContactSection() {
                     onChange={(event) => updateField('projectType', event.target.value)}
                     className="field mt-2"
                   >
-                    <option>Landing page</option>
-                    <option>Portfolio</option>
-                    <option>Product launch</option>
-                    <option>Template system</option>
+                    {/* Options come from configuration so qualification choices can be rebranded. */}
+                    {siteConfig.contact.projectTypes.map((projectType) => (
+                      <option key={projectType} value={projectType}>
+                        {projectType}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
                 <div>
                   <label htmlFor="contact-budget" className="eyebrow">
-                    Budget in USD
+                    {siteConfig.contact.fields.budget.label}
                   </label>
                   <select
                     id="contact-budget"
@@ -234,10 +232,11 @@ export function ContactSection() {
                     onChange={(event) => updateField('budget', event.target.value)}
                     className="field mt-2"
                   >
-                    <option value="900">900</option>
-                    <option value="1800">1800</option>
-                    <option value="3200">3200</option>
-                    <option value="5000">5000 or more</option>
+                    {siteConfig.contact.budgets.map((budget) => (
+                      <option key={budget.value} value={budget.value}>
+                        {budget.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -245,7 +244,7 @@ export function ContactSection() {
               {/* The message field asks for goal and constraints in one place. */}
               <div className="mt-8">
                 <label htmlFor="contact-message" className="eyebrow">
-                  Project details
+                  {siteConfig.contact.fields.message.label}
                 </label>
                 <textarea
                   id="contact-message"
@@ -254,7 +253,7 @@ export function ContactSection() {
                   rows={6}
                   value={formState.message}
                   onChange={(event) => updateField('message', event.target.value)}
-                  placeholder="What should the page achieve?"
+                  placeholder={siteConfig.contact.fields.message.placeholder}
                   className="field mt-2 resize-y"
                 />
               </div>
@@ -264,11 +263,11 @@ export function ContactSection() {
                 {status === 'success' ? (
                   <p className="flex items-center gap-2 font-medium">
                     <Check aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
-                    {contactEndpoint ? 'Message sent.' : 'Email draft prepared.'}
+                    {contactEndpoint ? siteConfig.contact.successMessage : siteConfig.contact.emailDraftMessage}
                   </p>
                 ) : null}
                 {status === 'error' ? (
-                  <p className="font-medium">Message could not be sent. Please use direct email.</p>
+                  <p className="font-medium">{siteConfig.contact.errorMessage}</p>
                 ) : null}
               </div>
 
@@ -278,7 +277,7 @@ export function ContactSection() {
                 disabled={status === 'submitting'}
                 className="group flex min-h-14 w-full items-center justify-between bg-ink px-6 font-medium text-paper transition-colors hover:bg-graphite disabled:cursor-wait disabled:opacity-70"
               >
-                <span>{status === 'submitting' ? 'Sending' : 'Send inquiry'}</span>
+                <span>{status === 'submitting' ? siteConfig.contact.submittingLabel : siteConfig.contact.submitLabel}</span>
                 <ArrowUpRight
                   aria-hidden="true"
                   className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

@@ -138,11 +138,13 @@ Install the Playwright Chromium browser once:
 npx playwright install chromium
 ```
 
-Run the complete browser test suite:
+Run the browser behavior tests across the viewport matrix:
 
 ```bash
 npm run test:e2e
 ```
+
+`npm run test:e2e` runs `tests/landing.spec.ts` and passes on a fresh clone.
 
 Run the production build:
 
@@ -154,7 +156,13 @@ Visual baselines are local review artifacts and are not committed. Use this
 command only when you intentionally need to refresh local visual baselines:
 
 ```bash
-npm run test:e2e:update
+npm run test:visual:update
+```
+
+Compare the hero against existing local baselines with:
+
+```bash
+npm run test:visual
 ```
 
 Check responsive behavior at the widths that match your change. The project

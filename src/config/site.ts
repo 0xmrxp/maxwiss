@@ -107,6 +107,12 @@ export const siteConfig = {
     location: 'Jakarta, Indonesia',
     email: 'hello@example.com',
     year: '2026',
+    // Lines of the stacked wordmark shown in the index type composition.
+    // Keep each line short so the composition stays readable on phones.
+    wordmarkLines: ['MAX', 'WISS'],
+    // Footer clock. The time zone uses an IANA name and the label names the city.
+    clockTimeZone: 'Asia/Jakarta',
+    clockLabel: 'Jakarta',
   },
 
   // Primary navigation follows the reading order of the page.
@@ -126,6 +132,7 @@ export const siteConfig = {
       'MAXWISS is a landing page system for teams that value structure, readable hierarchy, and motion with a clear purpose.',
     primaryAction: { label: 'Start a project', href: '#contact' },
     secondaryAction: { label: 'Explore the index', href: '#index' },
+    scrollLabel: 'Scroll',
     facts: [
       { value: '12', label: 'Desktop columns' },
       { value: '4 to 12', label: 'Responsive columns' },
@@ -317,6 +324,110 @@ export const siteConfig = {
         'Set a contact endpoint in the environment file to receive form submissions. Without an endpoint, the form prepares an email in the visitor mail client.',
     },
   ] satisfies FaqItem[],
+
+  // Header call to action stays available on desktop and inside the mobile menu.
+  header: {
+    cta: { label: 'Start a project', href: '#contact' },
+  },
+
+  // Section headings share one shape: order index, label, title, and optional introduction.
+  // Change these values to rename or reorder the section labels without editing components.
+  sections: {
+    index: {
+      index: '01',
+      label: 'Index',
+      title: 'One system. Four uses.',
+      introduction: 'Select a row to inspect how the same grid supports different landing page jobs.',
+    },
+    services: {
+      index: '02',
+      label: 'Services',
+      title: 'Structure before style.',
+      introduction: 'Each service removes ambiguity before it adds visual expression.',
+    },
+    process: {
+      index: '03',
+      label: 'Process',
+      title: 'Four decisions. No noise.',
+      introduction: 'A landing page becomes clear when each stage produces a visible output.',
+      principleLabel: 'Working principle',
+      principle: 'Edit first. Compose second. Animate last.',
+    },
+    pricing: {
+      index: '04',
+      label: 'Pricing',
+      title: 'Scope, stated plainly.',
+      introduction: 'Choose a complete project build or ongoing monthly care after launch.',
+      billing: {
+        groupLabel: 'Billing mode',
+        project: 'Project',
+        monthly: 'Monthly care',
+        projectNote: 'One time project price',
+        monthlyNote: 'Per month after launch',
+        actionPrefix: 'Choose',
+        // Used in the email subject opened by each plan action.
+        subjectSuffix: 'plan',
+      },
+    },
+    testimonials: {
+      index: '05',
+      label: 'Proof',
+      title: 'Calm pages. Clear results.',
+      previousLabel: 'Previous testimonial',
+      nextLabel: 'Next testimonial',
+    },
+    faq: {
+      index: '06',
+      label: 'Questions',
+      title: 'Before you build.',
+      introduction: 'The template is designed to be edited, deployed, and maintained without hidden behavior.',
+    },
+    contact: {
+      index: '07',
+      label: 'Contact',
+      title: 'Build with structure.',
+      introduction: 'Share the project goal, current constraints, and the action the page must support.',
+    },
+  },
+
+  // Contact form copy, field labels, and dropdown options.
+  // Budget values are sent as stored. Labels are what visitors read.
+  contact: {
+    emailLabel: 'Direct email',
+    responseNote:
+      'Typical response time is two working days. Project inquiries with a clear goal receive the fastest reply.',
+    fields: {
+      name: { label: 'Name', placeholder: 'Your name' },
+      email: { label: 'Email', placeholder: 'you@company.com' },
+      projectType: { label: 'Project type' },
+      budget: { label: 'Budget in USD' },
+      message: { label: 'Project details', placeholder: 'What should the page achieve?' },
+    },
+    projectTypes: ['Landing page', 'Portfolio', 'Product launch', 'Template system'],
+    budgets: [
+      { value: '900', label: '900' },
+      { value: '1800', label: '1800' },
+      { value: '3200', label: '3200' },
+      { value: '5000', label: '5000 or more' },
+    ],
+    // Preselected budget value. It must match one of the budget values above.
+    defaultBudget: '1800',
+    // Subject prefix used when the form or a plan action prepares an email.
+    inquirySubject: 'project inquiry from',
+    submitLabel: 'Send inquiry',
+    submittingLabel: 'Sending',
+    successMessage: 'Message sent.',
+    emailDraftMessage: 'Email draft prepared.',
+    errorMessage: 'Message could not be sent. Please use direct email.',
+  },
+
+  // Footer labels and the closing legal line.
+  footer: {
+    navigateLabel: 'Navigate',
+    contactLabel: 'Contact',
+    backToTopLabel: 'Back to top',
+    tagline: 'Swiss typography. Strict grid. Restrained motion.',
+  },
 } as const
 
 /**

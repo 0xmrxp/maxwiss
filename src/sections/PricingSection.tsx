@@ -56,6 +56,8 @@ function AnimatedPrice({ value }: AnimatedPriceProps) {
       duration: 0.55,
       ease: architecturalEase,
       onUpdate: (latest) => {
+        // Recording every frame lets a rapid toggle restart from the value on screen.
+        previousValue.current = latest
         setDisplayValue(Math.round(latest))
       },
       onComplete: () => {
@@ -88,8 +90,8 @@ export function PricingSection() {
 
   // Billing options are defined once for consistent labels and semantics.
   const billingOptions: Array<{ id: BillingMode; label: string }> = [
-    { id: 'project', label: 'Project' },
-    { id: 'monthly', label: 'Monthly care' },
+    { id: 'project', label: siteConfig.sections.pricing.billing.project },
+    { id: 'monthly', label: siteConfig.sections.pricing.billing.monthly },
   ]
 
   // The section follows the shared heading and shell system.
@@ -97,16 +99,11 @@ export function PricingSection() {
     <section id="pricing" className="scroll-mt-20 py-20 sm:py-24 lg:py-32">
       <div className="shell">
         {/* The heading frames pricing as scope rather than promotion. */}
-        <SectionHeading
-          index="04"
-          label="Pricing"
-          title="Scope, stated plainly."
-          introduction="Choose a complete project build or ongoing monthly care after launch."
-        />
+        <SectionHeading {...siteConfig.sections.pricing} />
 
         {/* The billing toggle sits above the pricing table. */}
         <Reveal className="mt-12 flex justify-start lg:justify-end">
-          <div className="inline-grid grid-cols-2 border border-ink" role="group" aria-label="Billing mode">
+          <div className="inline-grid grid-cols-2 border border-ink" role="group" aria-label={siteConfig.sections.pricing.billing.groupLabel}>
             {billingOptions.map((option) => {
               // Active state controls text color and the moving background.
               const isActive = billingMode === option.id
@@ -157,10 +154,12 @@ export function PricingSection() {
               <Reveal
                 key={plan.id}
                 delay={index * 0.06}
-                className="col-span-4 md:col-span-8 lg:col-span-4"
+                className={`col-span-4 md:col-span-8 lg:col-span-4 ${
+                  index < siteConfig.pricing.length - 1 ? 'lg:border-r lg:border-line' : ''
+                }`}
               >
                 <article
-                  className={`flex h-full flex-col border-b border-line px-5 py-8 sm:px-8 lg:border-r lg:last:border-r-0 ${
+                  className={`flex h-full flex-col border-b border-line px-5 py-8 sm:px-8 ${
                     featured ? 'bg-ink text-paper' : 'bg-paper text-ink'
                   }`}
                 >
@@ -182,7 +181,9 @@ export function PricingSection() {
 
                   {/* The billing note prevents price ambiguity. */}
                   <p className={`mt-2 text-sm ${featured ? 'text-paper' : 'text-graphite'}`}>
-                    {billingMode === 'project' ? 'One time project price' : 'Per month after launch'}
+                    {billingMode === 'project'
+                      ? siteConfig.sections.pricing.billing.projectNote
+                      : siteConfig.sections.pricing.billing.monthlyNote}
                   </p>
 
                   {/* Features use check icons and hairline separation. */}
@@ -202,14 +203,16 @@ export function PricingSection() {
 
                   {/* The action stays aligned at the bottom of each column. */}
                   <a
-                    href={`mailto:${siteConfig.brand.email}?subject=${encodeURIComponent(`MAXWISS ${plan.name} plan`)}`}
+                    href={`mailto:${siteConfig.brand.email}?subject=${encodeURIComponent(
+                        `${siteConfig.brand.name} ${plan.name} ${siteConfig.sections.pricing.billing.subjectSuffix}`,
+                      )}`}
                     className={`mt-10 flex min-h-12 items-center justify-center border font-medium transition-colors ${
                       featured
                         ? 'border-paper bg-paper text-ink hover:bg-soft'
                         : 'border-ink bg-paper text-ink hover:bg-ink hover:text-paper'
                     }`}
                   >
-                    Choose {plan.name}
+                    {siteConfig.sections.pricing.billing.actionPrefix} {plan.name}
                   </a>
                 </article>
               </Reveal>

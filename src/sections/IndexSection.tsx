@@ -103,9 +103,12 @@ function IndexPreview({ item }: IndexPreviewProps) {
               <div className="flex h-full flex-col justify-between bg-ink p-5 text-paper">
                 <span className="text-sm tracking-[0.2em]">SYSTEM</span>
                 <span className="font-display text-[clamp(3rem,8vw,6rem)] leading-none font-semibold tracking-tight">
-                  MAX
-                  <br />
-                  WISS
+                  {/* Wordmark lines come from brand configuration so rebranding stays in one file. */}
+                  {siteConfig.brand.wordmarkLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
                 </span>
                 <span className="text-right font-display text-4xl font-semibold">04</span>
               </div>
@@ -138,12 +141,7 @@ export function IndexSection() {
     <section id="index" className="scroll-mt-20 py-20 sm:py-24 lg:py-32">
       <div className="shell">
         {/* The heading introduces the index as a system rather than a gallery. */}
-        <SectionHeading
-          index="01"
-          label="Index"
-          title="One system. Four uses."
-          introduction="Select a row to inspect how the same grid supports different landing page jobs."
-        />
+        <SectionHeading {...siteConfig.sections.index} />
 
         {/* Rows and preview share the page grid on larger screens. */}
         <div className="page-grid mt-14 lg:mt-20">

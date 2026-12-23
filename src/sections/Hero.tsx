@@ -22,7 +22,7 @@ export function Hero() {
 
   // The hero reserves space for the fixed header through top padding.
   return (
-    <section id="top" className="overflow-hidden pt-[calc(var(--header-height)+2rem)]">
+    <section id="top" className="overflow-hidden pt-[calc(var(--header-height)+env(safe-area-inset-top)+2rem)]">
       {/* The shell aligns hero content with the global page grid. */}
       <div className="shell">
         {/* Metadata introduces the template before the headline. */}
@@ -124,7 +124,7 @@ export function Hero() {
         <div className="flex justify-between py-6 text-sm text-graphite">
           <span>{siteConfig.brand.descriptor}</span>
           <a href="#index" className="group flex min-h-11 items-center gap-2 font-medium text-ink">
-            Scroll
+            {siteConfig.hero.scrollLabel}
             <ArrowDown
               aria-hidden="true"
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"

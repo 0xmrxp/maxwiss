@@ -4,13 +4,45 @@
  * Quotations are shown one at a time with numbered controls. Direction aware
  * motion helps visitors understand forward and backward movement.
  */
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { siteConfig } from '../config/site'
 import { architecturalEase } from '../lib/animation'
+
+/**
+ * Direction aware quotation variants.
+ *
+ * AnimatePresence passes the latest custom direction to the exiting quotation,
+ * so function variants keep the exit movement aligned with the selected direction.
+ */
+const quoteVariants: Variants = {
+  enter: (direction: number) => ({
+    opacity: 0,
+    x: direction * 32,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+  },
+  exit: (direction: number) => ({
+    opacity: 0,
+    x: direction * -32,
+  }),
+}
+
+/**
+ * Reduced motion quotation variants.
+ *
+ * The quotation changes in place without horizontal travel.
+ */
+const reducedQuoteVariants: Variants = {
+  enter: { opacity: 1, x: 0 },
+  center: { opacity: 1, x: 0 },
+  exit: { opacity: 1, x: 0 },
+}
 
 /**
  * Render the testimonials section.
@@ -52,7 +84,7 @@ export function TestimonialsSection() {
     <section className="bg-soft py-20 sm:py-24 lg:py-32">
       <div className="shell">
         {/* The heading introduces proof without promotional language. */}
-        <SectionHeading index="05" label="Proof" title="Calm pages. Clear results." />
+        <SectionHeading {...siteConfig.sections.testimonials} />
 
         {/* The quotation occupies the main editorial columns. */}
         <div className="page-grid mt-14 lg:mt-20">
@@ -62,17 +94,11 @@ export function TestimonialsSection() {
               <AnimatePresence mode="wait" initial={false} custom={direction}>
                 <motion.figure
                   key={activeTestimonial.name}
-                  initial={
-                    shouldReduceMotion
-                      ? { opacity: 1, x: 0 }
-                      : { opacity: 0, x: direction * 32 }
-                  }
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={
-                    shouldReduceMotion
-                      ? { opacity: 1, x: 0 }
-                      : { opacity: 0, x: direction * -32 }
-                  }
+                  custom={direction}
+                  variants={shouldReduceMotion ? reducedQuoteVariants : quoteVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
                   transition={{
                     duration: shouldReduceMotion ? 0.01 : 0.48,
                     ease: architecturalEase,
@@ -109,7 +135,7 @@ export function TestimonialsSection() {
               <div className="flex border border-ink">
                 <button
                   type="button"
-                  aria-label="Previous testimonial"
+                  aria-label={siteConfig.sections.testimonials.previousLabel}
                   onClick={() => move(-1)}
                   className="grid h-12 w-12 place-items-center transition-colors hover:bg-ink hover:text-paper"
                 >
@@ -117,7 +143,7 @@ export function TestimonialsSection() {
                 </button>
                 <button
                   type="button"
-                  aria-label="Next testimonial"
+                  aria-label={siteConfig.sections.testimonials.nextLabel}
                   onClick={() => move(1)}
                   className="grid h-12 w-12 place-items-center border-l border-ink transition-colors hover:bg-ink hover:text-paper"
                 >

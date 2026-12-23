@@ -12,8 +12,8 @@ build
 
 # Test output is generated during local and continuous integration runs.
 coverage
-playwright*
-test*results
+playwright-report
+test-results
 
 # Editor and operating system files are personal workspace state.
 .DS_Store
@@ -23,8 +23,6 @@ test*results
 # Log files are runtime output and do not belong in source control.
 *.log
 
-# Local review screenshots are generated artifacts and are not source files.
-docs/screenshots
 
 # Visual baselines are generated for the local browser environment.
 tests/*.spec.ts-snapshots

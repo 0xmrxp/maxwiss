@@ -6,7 +6,7 @@
  */
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { Grid2X2, Menu, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { siteConfig } from '../config/site'
 import { architecturalEase } from '../lib/animation'
 
@@ -29,6 +29,12 @@ export function Header({ gridVisible, onToggleGrid }: HeaderProps) {
   // Menu state controls the mobile navigation panel.
   const [menuOpen, setMenuOpen] = useState(false)
 
+  // The menu button receives focus back when Escape closes the mobile menu.
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+
+  // A ref mirrors menu state so the keyboard listener can read it without rebinding.
+  const menuOpenRef = useRef(false)
+
   // Reduced motion removes menu travel while preserving state changes.
   const shouldReduceMotion = useReducedMotion()
 
@@ -42,6 +48,11 @@ export function Header({ gridVisible, onToggleGrid }: HeaderProps) {
     mass: 0.35,
   })
 
+  // Keep the menu state ref in sync after every render.
+  useEffect(() => {
+    menuOpenRef.current = menuOpen
+  }, [menuOpen])
+
   // Escape closes the mobile menu for keyboard users.
   useEffect(() => {
     /**
@@ -51,8 +62,11 @@ export function Header({ gridVisible, onToggleGrid }: HeaderProps) {
      */
     const handleKeyDown = (event: KeyboardEvent) => {
       // Escape is the standard dismissal key for temporary navigation.
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && menuOpenRef.current) {
         setMenuOpen(false)
+
+        // Focus returns to the toggle so keyboard users keep their place in the header.
+        menuButtonRef.current?.focus()
       }
     }
 
@@ -67,7 +81,7 @@ export function Header({ gridVisible, onToggleGrid }: HeaderProps) {
 
   // The header remains above content and below the optional grid overlay labels.
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper pt-[env(safe-area-inset-top)]">
       {/* The progress rule sits on the top edge and scales from the left. */}
       <motion.div
         aria-hidden="true"
@@ -78,7 +92,7 @@ export function Header({ gridVisible, onToggleGrid }: HeaderProps) {
       {/* The shell aligns header content with every page section. */}
       <div className="shell flex h-[var(--header-height)] items-center justify-between gap-6">
         {/* The wordmark returns visitors to the top of the page. */}
-        <a href="#top" className="flex min-h-11 items-center gap-3" aria-label="MAXWISS home">
+        <a href="#top" className="flex min-h-11 items-center gap-3" aria-label={`${siteConfig.brand.name} home`}>
           <span aria-hidden="true" className="grid h-8 w-8 place-items-center bg-ink">
             <span className="block h-5 w-1.5 bg-paper" />
           </span>
@@ -102,7 +116,7 @@ export function Header({ gridVisible, onToggleGrid }: HeaderProps) {
             aria-label="Toggle grid"
             aria-pressed={gridVisible}
             onClick={onToggleGrid}
-            className={`flex min-h-11 items-center gap-2 border px-3 text-sm font-medium transition-colors ${
+            className={`flex min-h-11 min-w-11 items-center justify-center gap-2 border px-3 text-sm font-medium transition-colors ${
               gridVisible ? 'border-ink bg-ink text-paper' : 'border-line bg-paper text-ink hover:border-ink'
             }`}
           >
@@ -112,14 +126,15 @@ export function Header({ gridVisible, onToggleGrid }: HeaderProps) {
 
           {/* The contact action is a rectangular black block on larger screens. */}
           <a
-            href="#contact"
+            href={siteConfig.header.cta.href}
             className="hidden min-h-11 items-center bg-ink px-5 text-sm font-medium text-paper transition-colors hover:bg-graphite md:flex"
           >
-            Start a project
+            {siteConfig.header.cta.label}
           </a>
 
           {/* The menu button is available only below the desktop breakpoint. */}
           <button
+            ref={menuButtonRef}
             type="button"
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -167,11 +182,11 @@ export function Header({ gridVisible, onToggleGrid }: HeaderProps) {
 
               {/* The mobile contact action remains visible after navigation links. */}
               <a
-                href="#contact"
+                href={siteConfig.header.cta.href}
                 onClick={() => setMenuOpen(false)}
                 className="mt-5 flex min-h-12 items-center justify-center bg-ink px-5 font-medium text-paper"
               >
-                Start a project
+                {siteConfig.header.cta.label}
               </a>
             </div>
           </motion.nav>

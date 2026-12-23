@@ -27,16 +27,11 @@ export function FaqSection() {
     <section id="faq" className="scroll-mt-20 py-20 sm:py-24 lg:py-32">
       <div className="shell">
         {/* The heading frames questions as practical implementation details. */}
-        <SectionHeading
-          index="06"
-          label="Questions"
-          title="Before you build."
-          introduction="The template is designed to be edited, deployed, and maintained without hidden behavior."
-        />
+        <SectionHeading {...siteConfig.sections.faq} />
 
         {/* The accordion occupies the full content width. */}
         <Reveal className="mt-14 lg:mt-20">
-          <Accordion items={items} defaultOpenId={items[0].id} />
+          <Accordion items={items} defaultOpenId={items[0]?.id} />
         </Reveal>
       </div>
     </section>

@@ -45,16 +45,11 @@ export function ServicesSection() {
     <section id="services" className="scroll-mt-20 bg-soft py-20 sm:py-24 lg:py-32">
       <div className="shell">
         {/* The heading frames services as structure before decoration. */}
-        <SectionHeading
-          index="02"
-          label="Services"
-          title="Structure before style."
-          introduction="Each service removes ambiguity before it adds visual expression."
-        />
+        <SectionHeading {...siteConfig.sections.services} />
 
         {/* The accordion occupies the main reading width. */}
         <Reveal className="mt-14 lg:mt-20">
-          <Accordion items={items} defaultOpenId={siteConfig.services[0].id} />
+          <Accordion items={items} defaultOpenId={siteConfig.services[0]?.id} />
         </Reveal>
       </div>
     </section>

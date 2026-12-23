@@ -19,21 +19,16 @@ export function ProcessSection() {
     <section id="process" className="scroll-mt-20 py-20 sm:py-24 lg:py-32">
       <div className="shell">
         {/* The heading introduces process as a sequence of decisions. */}
-        <SectionHeading
-          index="03"
-          label="Process"
-          title="Four decisions. No noise."
-          introduction="A landing page becomes clear when each stage produces a visible output."
-        />
+        <SectionHeading {...siteConfig.sections.process} />
 
         {/* Steps occupy the right columns while context remains on the left. */}
         <div className="page-grid mt-14 lg:mt-20">
           {/* The sticky note explains the principle behind the sequence. */}
           <Reveal className="col-span-4 md:col-span-3 lg:col-span-3">
             <div className="lg:sticky lg:top-28">
-              <p className="eyebrow">Working principle</p>
+              <p className="eyebrow">{siteConfig.sections.process.principleLabel}</p>
               <p className="lead mt-5 text-graphite">
-                Edit first. Compose second. Animate last.
+                {siteConfig.sections.process.principle}
               </p>
             </div>
           </Reveal>
